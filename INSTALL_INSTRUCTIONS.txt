@@ -1,0 +1,320 @@
+================================================================================
+  SOCIAL MEDIA APP - INSTALLATION INSTRUCTIONS
+  MERN Stack Internship Project
+================================================================================
+
+STEP-BY-STEP INSTALLATION GUIDE
+Follow these steps exactly to get your app running!
+
+================================================================================
+STEP 1: INSTALL NODE.JS (If not already installed)
+================================================================================
+
+1. Go to: https://nodejs.org/
+2. Download the LTS (Long Term Support) version
+3. Run the installer
+4. Verify installation:
+   - Open Command Prompt (Windows) or Terminal (Mac/Linux)
+   - Type: node --version
+   - You should see: v18.x.x or v20.x.x
+
+================================================================================
+STEP 2: GET MONGODB CONNECTION STRING
+================================================================================
+
+1. Go to: https://www.mongodb.com/cloud/atlas
+2. Click "Try Free" and create account
+3. Create a FREE cluster (M0 Sandbox)
+4. Wait 3-5 minutes for cluster creation
+5. Click "Database Access" → "Add New Database User"
+   - Username: admin
+   - Password: admin123 (or your choice)
+   - User Privileges: Atlas admin
+   - Click "Add User"
+6. Click "Network Access" → "Add IP Address"
+   - Click "Allow Access from Anywhere"
+   - Click "Confirm"
+7. Click "Database" → "Connect" → "Connect your application"
+8. Copy the connection string (looks like):
+   mongodb+srv://admin:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+9. Replace <password> with your actual password (admin123)
+10. SAVE THIS STRING - You'll need it in Step 4!
+
+================================================================================
+STEP 3: INSTALL BACKEND DEPENDENCIES
+================================================================================
+
+1. Open Command Prompt or Terminal
+2. Navigate to your project folder:
+   cd "path\to\your\project"
+   
+   Example:
+   cd "C:\Users\YourName\Desktop\social-media-app"
+
+3. Go to backend folder:
+   cd backend
+
+4. Install dependencies:
+   npm install
+
+5. Wait for installation to complete (2-3 minutes)
+
+================================================================================
+STEP 4: CREATE BACKEND ENVIRONMENT FILE
+================================================================================
+
+1. In the backend folder, create a new file named: .env
+   (Note: filename starts with a dot)
+
+2. Open .env file in Notepad or any text editor
+
+3. Copy and paste this (replace with your MongoDB string):
+
+MONGODB_URI=mongodb+srv://admin:admin123@cluster0.xxxxx.mongodb.net/socialmedia?retryWrites=true&w=majority
+JWT_SECRET=my_super_secret_jwt_key_12345
+PORT=5000
+
+4. IMPORTANT: Replace the MONGODB_URI with YOUR connection string from Step 2!
+
+5. Save the file
+
+================================================================================
+STEP 5: START BACKEND SERVER
+================================================================================
+
+1. Make sure you're in the backend folder
+2. Run:
+   npm start
+
+3. You should see:
+   ✅ Connected to MongoDB
+   🚀 Server is running on port 5000
+
+4. KEEP THIS TERMINAL WINDOW OPEN!
+   Do NOT close it - the backend needs to keep running
+
+================================================================================
+STEP 6: INSTALL FRONTEND DEPENDENCIES
+================================================================================
+
+1. Open a NEW Command Prompt or Terminal window
+   (Keep the backend terminal running!)
+
+2. Navigate to your project folder again:
+   cd "path\to\your\project"
+
+3. Go to frontend folder:
+   cd frontend
+
+4. Install dependencies:
+   npm install
+
+5. Wait for installation to complete (2-3 minutes)
+
+================================================================================
+STEP 7: START FRONTEND SERVER
+================================================================================
+
+1. Make sure you're in the frontend folder
+2. Run:
+   npm run dev
+
+3. You should see:
+   VITE v4.x.x  ready in xxx ms
+   ➜  Local:   http://localhost:5173/
+
+4. KEEP THIS TERMINAL WINDOW OPEN TOO!
+
+================================================================================
+STEP 8: OPEN THE APPLICATION
+================================================================================
+
+1. Open your web browser (Chrome, Firefox, Edge, Safari)
+2. Go to: http://localhost:5173
+3. You should see the Login page!
+
+================================================================================
+STEP 9: CREATE YOUR FIRST ACCOUNT
+================================================================================
+
+1. Click "Register here" link
+2. Fill in the form:
+   - Name: Your Name
+   - Email: your@email.com
+   - Password: password123
+   - Confirm Password: password123
+3. Click "Register"
+4. You'll be automatically logged in and redirected to Home page!
+
+================================================================================
+STEP 10: TEST THE APPLICATION
+================================================================================
+
+1. Click "Create Post" in the navbar
+2. Write something like: "Hello! This is my first post 🎉"
+3. (Optional) Add image URL: https://picsum.photos/600/400
+4. Click "Post"
+5. You should see your post in the feed!
+6. Try clicking the heart icon to like your post
+7. Try adding a comment
+
+Congratulations! Your app is working! 🎉
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: Backend won't start
+SOLUTION: 
+- Check if MongoDB connection string is correct in .env file
+- Make sure you replaced <password> with actual password
+- Check if port 5000 is not already in use
+
+PROBLEM: Frontend won't start
+SOLUTION:
+- Make sure you ran "npm install" in frontend folder
+- Try: npm cache clean --force
+- Then: npm install again
+
+PROBLEM: Can't register or login
+SOLUTION:
+- Make sure backend is running (check terminal)
+- Check browser console for errors (Press F12)
+- Verify MongoDB connection is working
+
+PROBLEM: "Module not found" errors
+SOLUTION:
+- Delete node_modules folder
+- Delete package-lock.json file
+- Run: npm install again
+
+PROBLEM: Port already in use
+SOLUTION:
+- Close other applications using port 5000 or 5173
+- Or change port in backend/.env file
+
+================================================================================
+IMPORTANT NOTES
+================================================================================
+
+1. ALWAYS keep both terminal windows open while using the app
+   - Terminal 1: Backend (port 5000)
+   - Terminal 2: Frontend (port 5173)
+
+2. To STOP the servers:
+   - Press Ctrl + C in each terminal window
+
+3. To START again later:
+   - Terminal 1: cd backend → npm start
+   - Terminal 2: cd frontend → npm run dev
+
+4. Your data is saved in MongoDB Atlas
+   - Even if you close the app, your posts and users are saved
+   - You can login again anytime
+
+5. The .env file contains sensitive information
+   - Never share it publicly
+   - Never commit it to GitHub
+   - Keep it private
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+✅ App is running
+✅ Created first account
+✅ Made first post
+
+Now you can:
+1. Read FEATURES.md to learn about all features
+2. Read DEPLOYMENT.md to deploy online
+3. Customize the app for your needs
+4. Add it to your portfolio
+5. Use it for your internship project
+
+================================================================================
+USEFUL COMMANDS REFERENCE
+================================================================================
+
+BACKEND COMMANDS (in backend folder):
+- npm install          → Install dependencies
+- npm start           → Start server
+- npm run dev         → Start with auto-reload (if nodemon installed)
+
+FRONTEND COMMANDS (in frontend folder):
+- npm install          → Install dependencies
+- npm run dev         → Start development server
+- npm run build       → Build for production
+- npm run preview     → Preview production build
+
+NAVIGATION COMMANDS:
+- cd backend          → Go to backend folder
+- cd frontend         → Go to frontend folder
+- cd ..              → Go back one folder
+- dir                → List files (Windows)
+- ls                 → List files (Mac/Linux)
+
+STOP SERVER:
+- Ctrl + C           → Stop the running server
+
+================================================================================
+SUPPORT & RESOURCES
+================================================================================
+
+Documentation Files:
+- README.md           → Project overview
+- QUICK_START.md      → Fast setup guide
+- SETUP_GUIDE.md      → Detailed setup guide
+- FEATURES.md         → All features explained
+- DEPLOYMENT.md       → Deploy to production
+- PROJECT_SUMMARY.md  → Complete project summary
+
+Online Resources:
+- MongoDB Atlas: https://www.mongodb.com/cloud/atlas
+- React Docs: https://react.dev
+- Express Docs: https://expressjs.com
+- Node.js Docs: https://nodejs.org/docs
+
+================================================================================
+CHECKLIST
+================================================================================
+
+Before considering setup complete, verify:
+
+□ Node.js is installed (node --version works)
+□ MongoDB Atlas account created
+□ MongoDB connection string obtained
+□ Backend dependencies installed (npm install in backend)
+□ .env file created in backend folder
+□ Backend server starts without errors
+□ Frontend dependencies installed (npm install in frontend)
+□ Frontend server starts without errors
+□ Can access http://localhost:5173 in browser
+□ Can register a new user
+□ Can login successfully
+□ Can create a post
+□ Can like a post
+□ Can add a comment
+□ Can view profile page
+
+If all checked, you're ready to go! ✅
+
+================================================================================
+CONGRATULATIONS!
+================================================================================
+
+You've successfully set up a full-stack MERN application!
+
+This project demonstrates:
+✓ Frontend development with React
+✓ Backend development with Node.js & Express
+✓ Database management with MongoDB
+✓ User authentication with JWT
+✓ RESTful API design
+✓ Responsive UI design
+
+Perfect for your internship portfolio! 🚀
+
+Good luck with your internship application!
+
+================================================================================
